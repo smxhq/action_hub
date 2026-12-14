@@ -9,9 +9,9 @@ run_gradle() {
 if ! run_gradle "$@"; then
   if grep -Eq 'could not resolve plugin artifact|Could not (GET|HEAD)|Read timed out|Connection reset' "$log" &&
      ! grep -Eq 'tests? failed|Compilation error|There were failing tests|Lint found errors' "$log"; then
-    echo '::warning::Gradle dependency download failed. Retrying once in 15 seconds.' | tee -a "$log"
+    echo '::warning::Gradle dependency download failed. Retrying with the Google-hosted Maven Central mirror in 15 seconds.' | tee -a "$log"
     sleep 15
-    run_gradle "$@"
+    run_gradle -PciCentralMirror=true --info "$@"
   else
     exit 1
   fi
