@@ -1,8 +1,11 @@
 pluginManagement {
-    // Resolve the implementation directly when a runner cannot fetch the KSP marker POM.
+    // Resolve the implementation directly when a runner cannot fetch a plugin marker POM.
     resolutionStrategy.eachPlugin {
-        if (requested.id.id == "com.google.devtools.ksp" && requested.version != null) {
-            useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:${requested.version}")
+        val version = requested.version ?: return@eachPlugin
+        when (requested.id.id) {
+            "com.google.devtools.ksp" -> useModule("com.google.devtools.ksp:symbol-processing-gradle-plugin:$version")
+            "org.jetbrains.kotlin.android", "org.jetbrains.kotlin.jvm" -> useModule("org.jetbrains.kotlin:kotlin-gradle-plugin:$version")
+            "org.jetbrains.kotlin.plugin.compose" -> useModule("org.jetbrains.kotlin:compose-compiler-gradle-plugin:$version")
         }
     }
 
