@@ -1,0 +1,12 @@
+# Action Hub privacy notice
+
+This development build works locally. It contains no ads, analytics, network permission, notification reader or background clipboard watcher. Android and apps you deliberately open have their own privacy terms.
+
+* Optional Accessibility access delivers hardware events to the service. It checks volume events only, discards other keys and keeps the latest volume receipt label in memory. App exclusions optionally use window-state package identity in memory. The service requests no window contents. Automation follows explicit rules. Turn it off in the permission centre or Android Accessibility settings.
+* Motion sessions process accelerometer, gyroscope and proximity samples in memory. Android displays controls to stop listening. Active service notifications and the lock screen can reveal that recording or listening is active.
+* Mic sessions record surrounding audio. Obtain permission from participants. Stop from the app or notification. No call-audio source is used. Built-in camera images, recordings and silent screen movies stay in app storage. System screenshots use the Android screenshot destination. Camera scans use local decoding. A temporary scan file may remain in app cache after an interruption.
+* Transcription uses the Android on-device provider only when selected. The provider receives the chosen audio segment. Android engines can ignore a supplied source and open the microphone, so the feature requires explicit confirmation. Review results before saving.
+* Room holds titles, categories, clips, text, marks and other library data. DataStore holds settings and destinations, including chosen packages, URLs and contact references. Ordinary app files are not separately encrypted. Backups are disabled. Vault payloads use per-operation biometric authentication and Android Keystore AES-GCM. File size and modification date remain observable. Moving a file does not guarantee secure erasure of old storage blocks, database journals or previously shared copies.
+* Delete items in Details. Clearing app storage or uninstalling removes all local settings and files, including the vault key. Keep independent copies of important data. A shared or exported copy and Android screenshots remain outside this app's control.
+
+For release, publish an accessible privacy policy including the responsible developer's actual identity, support contact, retention details and any distribution-specific processing. No publisher identity is supplied in this project.

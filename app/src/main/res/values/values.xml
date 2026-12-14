@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Action Hub</string>
+    <string name="keys">Action Hub volume shortcuts</string>
+    <string name="key_info">Recognizes your volume shortcuts. Ignores other keys. Can use app names for exclusions when you opt in. Does not read screen contents.</string>
+    <string name="record">Voice note</string>
+    <string name="quick">Hub action</string>
+    <style name="HubTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#112821</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

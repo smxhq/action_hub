@@ -1,0 +1,4 @@
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/key_info" android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRequestFilterKeyEvents="true" android:canRetrieveWindowContent="false"
+    android:isAccessibilityTool="false" android:notificationTimeout="50"/>

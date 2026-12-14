@@ -1,0 +1,8 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="voice" android:icon="@drawable/hub" android:shortcutShortLabel="@string/record">
+        <intent android:action="dev.actionhub.VOICE" android:targetPackage="dev.actionhub" android:targetClass="dev.actionhub.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="menu" android:icon="@drawable/hub" android:shortcutShortLabel="@string/quick">
+        <intent android:action="dev.actionhub.MENU" android:targetPackage="dev.actionhub" android:targetClass="dev.actionhub.MainActivity"/>
+    </shortcut>
+</shortcuts>

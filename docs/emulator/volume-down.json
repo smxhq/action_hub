@@ -1,0 +1,6 @@
+{"id":1,"command":"register","name":"Hub volume test","vid":1234,"pid":5678,"bus":"usb","descriptor":[5,12,9,1,161,1,133,1,21,0,37,1,9,233,9,234,117,1,149,2,129,2,117,6,149,1,129,3,192]}
+{"id":1,"command":"delay","duration":2500}
+{"id":1,"command":"report","report":[1,2]}
+{"id":1,"command":"delay","duration":120}
+{"id":1,"command":"report","report":[1,0]}
+{"id":1,"command":"delay","duration":1600}
