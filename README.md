@@ -1,5 +1,10 @@
 # Action Hub for Android
 
+[![Android build](https://github.com/smxhq/action_hub/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/smxhq/action_hub/actions/workflows/android.yml)
+[![Android tests](https://github.com/smxhq/action_hub/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/smxhq/action_hub/actions/workflows/tests.yml)
+
+[Build logs](https://github.com/smxhq/action_hub/actions/workflows/android.yml?query=branch%3Amain) · [Test logs](https://github.com/smxhq/action_hub/actions/workflows/tests.yml?query=branch%3Amain) · [All runs, including failures](https://github.com/smxhq/action_hub/actions) · [Reading reports](docs/CI.md)
+
 Action Hub turns volume presses and deliberate movements into local shortcuts. It includes an ambient voice recorder and a small set of Android utilities. This is a development build for evaluation on Android 10 and later. Nothing requires root, an account or an internet connection at runtime.
 
 **Read [the validation log](docs/Validation.md) before relying on a shortcut.** Passing recognition tests cannot establish how a particular phone routes its keys or handles sleeping sensors. The [feasibility assessment and capability matrix](docs/Feasibility.md) links to the public platform APIs. See also the [device checklist](docs/Device-checks.md) and [privacy notice](docs/Privacy.md).

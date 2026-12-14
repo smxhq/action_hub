@@ -1,38 +1,53 @@
-name: Android
+name: Android build
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Build APKs and lint
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-
-      - name: Verify Gradle wrapper
+      - uses: ./.github/actions/android
+        id: setup
+      - name: Assemble debug, instrumentation and unsigned release APKs
+        shell: bash
         run: |
-          echo '2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046  gradle/wrapper/gradle-wrapper.jar' | sha256sum --check --strict
-          grep -Fx 'distributionUrl=https\://services.gradle.org/distributions/gradle-8.11.1-bin.zip' gradle/wrapper/gradle-wrapper.properties
-          grep -Fx 'distributionSha256Sum=f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6' gradle/wrapper/gradle-wrapper.properties
-
-      - name: Ensure Android SDK packages are installed
+          ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
+      - name: Run Android lint
+        if: cancelled() == false && steps.setup.outcome == 'success'
+        shell: bash
+        run: ./gradlew --no-daemon --console=plain :app:lintDebug 2>&1 | tee lint.log
+      - name: Summarize build outputs
+        if: always()
+        shell: bash
         run: |
-          if [[ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0"
+          echo '### APK checksums (SHA-256)' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          if [[ -d app/build/outputs/apk ]]; then
+            find app/build/outputs/apk -name '*.apk' -type f -exec sha256sum {} + >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Select JDK 17
-        run: |
-          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
-          echo "$JAVA_HOME_17_X64/bin" >> "$GITHUB_PATH"
-
-      - name: Test the engine, build APKs and run Android lint
-        run: ./gradlew --no-daemon :engine:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f app/build/reports/lint-results-debug.txt ]]; then
+            tail -1 app/build/reports/lint-results-debug.txt >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save Gradle logs and lint reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: build-reports
+          retention-days: 30
+          path: |
+            build.log
+            lint.log
+            app/build/reports/lint-results-debug.*
