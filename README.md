@@ -1,5 +1,10 @@
 # Action Hub for Android
 
+[![Android build](https://github.com/smxhq/action_hub/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/smxhq/action_hub/actions/workflows/android.yml)
+[![Android tests](https://github.com/smxhq/action_hub/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/smxhq/action_hub/actions/workflows/tests.yml)
+
+[Build logs](https://github.com/smxhq/action_hub/actions/workflows/android.yml?query=branch%3Amain) · [Test logs](https://github.com/smxhq/action_hub/actions/workflows/tests.yml?query=branch%3Amain) · [All runs, including failures](https://github.com/smxhq/action_hub/actions) · [Reading reports](docs/CI.md)
+
 Action Hub turns volume presses and deliberate movements into local shortcuts. It includes an ambient voice recorder and a small set of Android utilities. This is a development build for evaluation on Android 10 and later. Nothing requires root, an account or an internet connection at runtime.
 
 **Read [the validation log](docs/Validation.md) before relying on a shortcut.** Passing recognition tests cannot establish how a particular phone routes its keys or handles sleeping sensors. The [feasibility assessment and capability matrix](docs/Feasibility.md) links to the public platform APIs. See also the [device checklist](docs/Device-checks.md) and [privacy notice](docs/Privacy.md).
@@ -59,7 +64,7 @@ The defaults for chop, twist, face down, shake and pickup are flashlight, rear c
 
 ## Build, test and release
 
-Install Android Studio with JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and Platform Tools. Clone this repository and open its root folder in Android Studio. Let Studio set the SDK path or set ANDROID_HOME. The Gradle wrapper downloads pinned Gradle 8.11.1. Initial sync needs access to Google Maven, Maven Central and the Gradle plugin portal. The project uses AGP 8.10.1, Kotlin 2.1.20, KSP, Compose Material 3, Coroutines, DataStore, Room, AndroidX CameraX and ZXing Core.
+Install Android Studio with JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and Platform Tools. Clone this repository and open its root folder in Android Studio. Let Studio set the SDK path or set ANDROID_HOME. The Gradle wrapper downloads pinned Gradle 8.14.9. Initial sync needs access to Google Maven, Maven Central and the Gradle plugin portal. The project uses AGP 8.10.1, Kotlin 2.5.0, KSP, Compose Material 3, Coroutines, DataStore, Room, AndroidX CameraX and ZXing Core.
 
 ```sh
 ./gradlew :engine:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
