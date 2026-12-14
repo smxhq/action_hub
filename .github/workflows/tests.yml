@@ -1,0 +1,67 @@
+name: Android tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    name: Kotlin engine tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/android
+      - name: Run JVM tests
+        shell: bash
+        run: ./gradlew --no-daemon --console=plain :engine:test 2>&1 | tee engine.log
+      - name: Summarize JUnit results
+        if: always()
+        run: python3 .github/scripts/test-summary.py engine >> "$GITHUB_STEP_SUMMARY"
+      - name: Save engine log and JUnit reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engine-reports
+          retention-days: 30
+          path: |
+            engine.log
+            engine/build/test-results/test/*.xml
+            engine/build/reports/tests/test/
+
+  device:
+    name: Android 11 emulator tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/android
+      - name: Assemble the app and device tests
+        shell: bash
+        run: ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tee device-build.log
+      - name: Run instrumentation on a fresh emulator
+        env:
+          CI_RUNNER_TYPE: ${{ runner.environment }}
+        shell: bash
+        run: bash .github/scripts/device-tests.sh
+      - name: Summarize AndroidJUnitRunner results
+        if: always()
+        run: python3 .github/scripts/test-summary.py device >> "$GITHUB_STEP_SUMMARY"
+      - name: Save device build and test logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: device-reports
+          retention-days: 30
+          path: |
+            device-build.log
+            instrumentation.log
