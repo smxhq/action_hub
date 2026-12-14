@@ -64,7 +64,7 @@ The defaults for chop, twist, face down, shake and pickup are flashlight, rear c
 
 ## Build, test and release
 
-Install Android Studio with JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and Platform Tools. Clone this repository and open its root folder in Android Studio. Let Studio set the SDK path or set ANDROID_HOME. The Gradle wrapper downloads pinned Gradle 8.14.9. Initial sync needs access to Google Maven, Maven Central and the Gradle plugin portal. The project uses AGP 8.10.1, Kotlin 2.1.20, KSP, Compose Material 3, Coroutines, DataStore, Room, AndroidX CameraX and ZXing Core.
+Install Android Studio with JDK 17, Android SDK Platform 36, Build Tools 35.0.0 and Platform Tools. Clone this repository and open its root folder in Android Studio. Let Studio set the SDK path or set ANDROID_HOME. The Gradle wrapper downloads pinned Gradle 8.14.9. Initial sync needs access to Google Maven, Maven Central and the Gradle plugin portal. The project uses AGP 8.13.2, Kotlin 2.2.21, KSP, Compose Material 3, Coroutines, DataStore, Room, AndroidX CameraX and ZXing Core.
 
 ```sh
 ./gradlew :engine:test :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
