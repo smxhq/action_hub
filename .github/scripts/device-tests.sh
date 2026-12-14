@@ -5,7 +5,18 @@ set -euo pipefail
 export ANDROID_SERIAL=emulator-5554
 image='system-images;android-30;default;x86_64'
 sdkmanager "$image"
-echo no | avdmanager create avd --name actionhub --package "$image" --force
+# avdmanager and emulator releases can use different default config roots.
+export ANDROID_USER_HOME="$RUNNER_TEMP/android-user"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+avd_path="$ANDROID_AVD_HOME/actionhub.avd"
+avdmanager create avd --name actionhub --package "$image" --path "$avd_path" --force <<< no
+test -s "$avd_path/config.ini"
+if [[ ! -s "$ANDROID_AVD_HOME/actionhub.ini" ]]; then
+  printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-30\n' "$avd_path" > "$ANDROID_AVD_HOME/actionhub.ini"
+fi
+emulator -list-avds | grep -Fx actionhub
 sudo chgrp "$(id -gn)" /dev/kvm
 sudo chmod g+rw /dev/kvm
 adb start-server
