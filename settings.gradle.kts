@@ -1,10 +1,28 @@
 pluginManagement {
-    repositories { google(); mavenCentral(); gradlePluginPortal() }
+    repositories {
+        google {
+            content {
+                includeGroupByRegex("androidx[.].*")
+                includeGroupByRegex("com[.]android([.].*)?")
+                includeGroupByRegex("com[.]google([.].*)?")
+                excludeGroup("com.google.devtools.ksp")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        google { content { includeGroupByRegex("androidx.*"); includeGroupByRegex("com[.]android.*"); includeGroupByRegex("com[.]google.*") } }
+        google {
+            content {
+                includeGroupByRegex("androidx[.].*")
+                includeGroupByRegex("com[.]android([.].*)?")
+                includeGroupByRegex("com[.]google([.].*)?")
+                excludeGroup("com.google.devtools.ksp")
+            }
+        }
         mavenCentral()
     }
 }

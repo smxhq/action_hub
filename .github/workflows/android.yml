@@ -23,11 +23,11 @@ jobs:
       - name: Assemble debug, instrumentation and unsigned release APKs
         shell: bash
         run: |
-          ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease 2>&1 | tee build.log
+          bash .github/scripts/gradle-ci.sh build.log :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
       - name: Run Android lint
         if: cancelled() == false && steps.setup.outcome == 'success'
         shell: bash
-        run: ./gradlew --no-daemon --console=plain :app:lintDebug 2>&1 | tee lint.log
+        run: bash .github/scripts/gradle-ci.sh lint.log :app:lintDebug
       - name: Summarize build outputs
         if: always()
         shell: bash

@@ -21,9 +21,9 @@ jobs:
       - uses: ./.github/actions/android
       - name: Run JVM tests
         shell: bash
-        run: ./gradlew --no-daemon --console=plain :engine:test 2>&1 | tee engine.log
+        run: bash .github/scripts/gradle-ci.sh engine.log :engine:test
       - name: Summarize JUnit results
-        if: always()
+        if: always() && (success() || hashFiles('engine/build/test-results/test/*.xml') != '')
         run: python3 .github/scripts/test-summary.py engine >> "$GITHUB_STEP_SUMMARY"
       - name: Save engine log and JUnit reports
         if: always()
@@ -47,14 +47,14 @@ jobs:
       - uses: ./.github/actions/android
       - name: Assemble the app and device tests
         shell: bash
-        run: ./gradlew --no-daemon --console=plain :app:assembleDebug :app:assembleDebugAndroidTest 2>&1 | tee device-build.log
+        run: bash .github/scripts/gradle-ci.sh device-build.log :app:assembleDebug :app:assembleDebugAndroidTest
       - name: Run instrumentation on a fresh emulator
         env:
           CI_RUNNER_TYPE: ${{ runner.environment }}
         shell: bash
         run: bash .github/scripts/device-tests.sh
       - name: Summarize AndroidJUnitRunner results
-        if: always()
+        if: always() && (success() || hashFiles('instrumentation.log') != '')
         run: python3 .github/scripts/test-summary.py device >> "$GITHUB_STEP_SUMMARY"
       - name: Save device build and test logs
         if: always()
